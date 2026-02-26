@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}NIGHTOWL - Premium Streetwear{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦉</text></svg>">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="{% url 'home' %}" class="nav-logo">NIGHT<span>OWL</span></a>
+
+      <ul class="nav-links">
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'shop' %}">Shop</a></li>
+        {% if user.is_authenticated %}
+          <li class="hide-mobile"><a href="{% url 'my_orders' %}">Orders</a></li>
+          <li><a href="{% url 'logout' %}">Logout</a></li>
+          <li class="nav-cart">
+            <a href="{% url 'cart' %}" style="color: var(--white); font-size: 20px;">🛒
+              {% if cart_count > 0 %}
+                <span class="cart-badge">{{ cart_count }}</span>
+              {% endif %}
+            </a>
+          </li>
+        {% else %}
+          <li><a href="{% url 'login' %}">Login</a></li>
+          <li><a href="{% url 'signup' %}" class="btn btn-primary" style="padding: 8px 20px; font-size: 13px;color: black;">Sign Up</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </nav>
+
+  <!-- MESSAGES -->
+  {% if messages %}
+    <div class="messages-container">
+      {% for message in messages %}
+        <div class="alert alert-{% if message.tags == 'error' %}error{% else %}success{% endif %}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <!-- PAGE CONTENT -->
+  {% block content %}{% endblock %}
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">🦉 NIGHTOWL</div>
+    <p class="footer-tagline">Born in the dark. Built for the night.</p>
+    <ul class="footer-links">
+      <li><a href="{% url 'home' %}">Home</a></li>
+      <li><a href="{% url 'shop' %}">Shop</a></li>
+      {% if user.is_authenticated %}
+        <li><a href="{% url 'my_orders' %}">My Orders</a></li>
+        <li><a href="{% url 'cart' %}">Cart</a></li>
+      {% else %}
+        <li><a href="{% url 'login' %}">Login</a></li>
+        <li><a href="{% url 'signup' %}">Sign Up</a></li>
+      {% endif %}
+    </ul>
+    <p class="footer-copy">© 2025 NIGHTOWL. All rights reserved. Wear the night.</p>
+  </footer>
+
+</body>
+</html>

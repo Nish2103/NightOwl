@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block title %}NIGHTOWL - Premium Streetwear T-Shirts{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">✦ Premium Streetwear Brand ✦</p>
+    <h1>NIGHT<span class="accent">OWL</span></h1>
+    <p class="hero-subtitle">Born in the dark. Built for those who own the night. Premium quality T-shirts for the bold.</p>
+    <div class="hero-btns">
+      <a href="{% url 'shop' %}" class="btn btn-primary">Shop Now</a>
+      <a href="#featured" class="btn btn-outline">View Collection</a>
+    </div>
+  </div>
+</section>
+
+<!-- BRAND VALUES -->
+<section style="padding: 60px 20px; background: var(--dark); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div style="max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; text-align: center;">
+    <div>
+      <div style="font-size: 36px; margin-bottom: 10px;">🦉</div>
+      <h3 style="font-family: 'Rajdhani', sans-serif; letter-spacing: 2px; margin-bottom: 8px;">PREMIUM QUALITY</h3>
+      <p style="color: var(--gray); font-size: 13px;">100% Combed cotton. Feels like a second skin.</p>
+    </div>
+    <div>
+      <div style="font-size: 36px; margin-bottom: 10px;">🌙</div>
+      <h3 style="font-family: 'Rajdhani', sans-serif; letter-spacing: 2px; margin-bottom: 8px;">NIGHT CULTURE</h3>
+      <p style="color: var(--gray); font-size: 13px;">Inspired by the streets, made for the night owls.</p>
+    </div>
+    <div>
+      <div style="font-size: 36px; margin-bottom: 10px;">🚚</div>
+      <h3 style="font-family: 'Rajdhani', sans-serif; letter-spacing: 2px; margin-bottom: 8px;">FAST DELIVERY</h3>
+      <p style="color: var(--gray); font-size: 13px;">Pan-India delivery. Delivered in 3–5 days.</p>
+    </div>
+    <div>
+      <div style="font-size: 36px; margin-bottom: 10px;">↩️</div>
+      <h3 style="font-family: 'Rajdhani', sans-serif; letter-spacing: 2px; margin-bottom: 8px;">EASY RETURNS</h3>
+      <p style="color: var(--gray); font-size: 13px;">7-day hassle-free returns. No questions asked.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="section" id="featured">
+  <h2 class="section-title">Featured Drops</h2>
+  <div class="section-line"></div>
+
+  {% if featured %}
+    <div class="products-grid">
+      {% for product in featured %}
+        <a href="{% url 'product_detail' product.pk %}" class="product-card">
+          <div class="product-image">
+            {% if product.image %}
+              <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+              👕
+            {% endif %}
+          </div>
+          <div class="product-info">
+            <span class="product-badge">Featured</span>
+            <div class="product-name">{{ product.name }}</div>
+            <div class="product-price">₹{{ product.price }}</div>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+    <div style="text-align: center; margin-top: 50px;">
+      <a href="{% url 'shop' %}" class="btn btn-outline">View All Products →</a>
+    </div>
+  {% else %}
+    <div style="text-align: center; padding: 60px; color: var(--gray);">
+      <div style="font-size: 60px; margin-bottom: 20px;">🛒</div>
+      <p>No featured products yet. Check back soon!</p>
+      <br>
+      <a href="/admin/" class="btn btn-primary" style="margin-top: 15px;">Add Products in Admin</a>
+    </div>
+  {% endif %}
+</section>
+
+<!-- PROMO BANNER -->
+<section style="background: var(--accent); padding: 60px 20px; text-align: center;">
+  <h2 style="font-family: 'Rajdhani', sans-serif; font-size: 36px; color: var(--black); letter-spacing: 3px; margin-bottom: 10px;">NEW COLLECTION DROPPING SOON</h2>
+  <p style="color: #333; margin-bottom: 30px;">The Night Moves collection. Limited edition. Don't miss it.</p>
+  <a href="{% url 'shop' %}" class="btn" style="background: var(--black); color: var(--white);">Explore Now</a>
+</section>
+
+{% endblock %}

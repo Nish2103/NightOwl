@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}My Orders - NIGHTOWL{% endblock %}
+
+{% block content %}
+
+<div class="page-hero">
+  <h1>My Orders</h1>
+</div>
+
+<div class="section">
+  {% if orders %}
+    {% for order in orders %}
+      <div style="background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 25px; margin-bottom: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;">
+          <div>
+            <span style="font-family: 'Rajdhani', sans-serif; font-size: 20px; font-weight: 700;">Order #{{ order.id }}</span>
+            <span style="color: var(--gray); font-size: 13px; margin-left: 15px;">{{ order.created_at|date:"d M Y" }}</span>
+          </div>
+          <div style="display: flex; gap: 15px; align-items: center;">
+            <span style="font-size: 22px; font-weight: 700; color: var(--accent);">₹{{ order.total_price }}</span>
+            <span style="padding: 5px 15px; border-radius: 20px; font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+              {% if order.status == 'delivered' %}background: rgba(46,204,113,0.2); color: #2ecc71;
+              {% elif order.status == 'cancelled' %}background: rgba(231,76,60,0.2); color: #e74c3c;
+              {% else %}background: rgba(245,197,24,0.2); color: var(--accent);{% endif %}">
+              {{ order.get_status_display }}
+            </span>
+          </div>
+        </div>
+        {% for item in order.items.all %}
+          <div style="display: flex; gap: 15px; padding: 10px 0; border-top: 1px solid var(--border); font-size: 14px; align-items: center;">
+            <span style="font-size: 24px;">👕</span>
+            <div>
+              <strong>{{ item.product.name }}</strong>
+              <span style="color: var(--gray); margin-left: 10px;">Size: {{ item.size }} × {{ item.quantity }}</span>
+            </div>
+          </div>
+        {% endfor %}
+        <div style="margin-top: 15px; font-size: 13px; color: var(--gray);">
+          📍 {{ order.full_name }}, {{ order.address }}, {{ order.city }} - {{ order.pincode }}
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div style="text-align: center; padding: 80px 20px; color: var(--gray);">
+      <div style="font-size: 70px; margin-bottom: 20px;">📦</div>
+      <h2 style="font-family: 'Rajdhani', sans-serif; font-size: 28px; margin-bottom: 15px; color: var(--white);">No orders yet</h2>
+      <p>You haven't placed any orders. Start shopping!</p>
+      <a href="{% url 'shop' %}" class="btn btn-primary" style="margin-top: 30px; display: inline-block;">Shop Now</a>
+    </div>
+  {% endif %}
+</div>
+
+{% endblock %}

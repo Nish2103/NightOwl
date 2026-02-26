@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Shop - NIGHTOWL{% endblock %}
+
+{% block content %}
+
+<div class="page-hero">
+  <h1>The Collection</h1>
+  <p style="color: var(--gray); margin-top: 10px; font-size: 15px;">Premium T-Shirts. Limited Drops. All Night Vibes.</p>
+</div>
+
+<div class="section">
+  <!-- FILTERS -->
+  <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 40px; align-items: center; justify-content: space-between;">
+    <form method="GET" style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+      <input type="text" name="q" value="{{ search_query }}" placeholder="Search products..." style="background: var(--card); border: 1px solid var(--border); color: var(--white); padding: 10px 15px; border-radius: 4px; font-family: 'Inter', sans-serif;">
+      <select name="category" style="background: var(--card); border: 1px solid var(--border); color: var(--white); padding: 10px 15px; border-radius: 4px; font-family: 'Inter', sans-serif;">
+        <option value="">All Categories</option>
+        {% for cat in categories %}
+          <option value="{{ cat.slug }}" {% if selected_category == cat.slug %}selected{% endif %}>{{ cat.name }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit" class="btn btn-primary" style="padding: 10px 20px; font-size: 13px;">Filter</button>
+      {% if search_query or selected_category %}
+        <a href="{% url 'shop' %}" class="btn btn-outline" style="padding: 10px 20px; font-size: 13px;">Clear</a>
+      {% endif %}
+    </form>
+    <p style="color: var(--gray); font-size: 14px;">{{ products|length }} product{{ products|length|pluralize }} found</p>
+  </div>
+
+  <!-- PRODUCTS -->
+  {% if products %}
+    <div class="products-grid">
+      {% for product in products %}
+        <a href="{% url 'product_detail' product.pk %}" class="product-card">
+          <div class="product-image">
+            {% if product.image %}
+              <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+              👕
+            {% endif %}
+          </div>
+          <div class="product-info">
+            {% if product.is_featured %}
+              <span class="product-badge">Hot 🔥</span>
+            {% endif %}
+            <div class="product-name">{{ product.name }}</div>
+            <div style="color: var(--gray); font-size: 13px; margin-bottom: 10px;">{{ product.category.name|default:"NightOwl" }}</div>
+            <div class="product-price">₹{{ product.price }}</div>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div style="text-align: center; padding: 80px 20px; color: var(--gray);">
+      <div style="font-size: 60px; margin-bottom: 20px;">🔍</div>
+      <p>No products found. Try a different search.</p>
+    </div>
+  {% endif %}
+</div>
+
+{% endblock %}

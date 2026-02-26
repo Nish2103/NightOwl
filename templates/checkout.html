@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block title %}Checkout - NIGHTOWL{% endblock %}
+
+{% block content %}
+
+<div class="page-hero">
+  <h1>Checkout</h1>
+</div>
+
+<div style="max-width: 1000px; margin: 60px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 380px; gap: 40px;">
+
+  <!-- SHIPPING FORM -->
+  <div>
+    <h2 style="font-family: 'Rajdhani', sans-serif; font-size: 24px; letter-spacing: 2px; margin-bottom: 25px;">Shipping Details</h2>
+    <form method="POST" action="{% url 'checkout' %}">
+      {% csrf_token %}
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" name="full_name" placeholder="Your full name" required>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" name="email" value="{{ user.email }}" placeholder="email@example.com" required>
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" name="phone" placeholder="+91 XXXXX XXXXX" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Full Address</label>
+        <textarea name="address" placeholder="House No., Street, Area" required></textarea>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+        <div class="form-group">
+          <label>City</label>
+          <input type="text" name="city" placeholder="City" required>
+        </div>
+        <div class="form-group">
+          <label>PIN Code</label>
+          <input type="text" name="pincode" placeholder="000000" maxlength="6" required>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px; font-size: 18px; padding: 15px;">Place Order 🛒</button>
+    </form>
+  </div>
+
+  <!-- ORDER SUMMARY -->
+  <div>
+    <h2 style="font-family: 'Rajdhani', sans-serif; font-size: 24px; letter-spacing: 2px; margin-bottom: 25px;">Order Summary</h2>
+    <div style="background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 20px;">
+      {% for item in items %}
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border);">
+          <div>
+            <div style="font-weight: 600; font-size: 15px;">{{ item.product.name }}</div>
+            <div style="color: var(--gray); font-size: 13px;">Size: {{ item.size }} × {{ item.quantity }}</div>
+          </div>
+          <div style="font-weight: 700; color: var(--accent);">₹{{ item.get_subtotal }}</div>
+        </div>
+      {% endfor %}
+      <div style="display: flex; justify-content: space-between; margin-top: 20px; padding-top: 15px; border-top: 2px solid var(--accent);">
+        <span style="font-family: 'Rajdhani', sans-serif; font-size: 20px; font-weight: 700;">Total</span>
+        <span style="font-size: 24px; font-weight: 700; color: var(--accent);">₹{{ cart.get_total }}</span>
+      </div>
+      <div style="margin-top: 15px; padding: 12px; background: rgba(245, 197, 24, 0.1); border-radius: 6px; font-size: 13px; color: var(--gray);">
+        💳 Cash on Delivery available. Online payment coming soon.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

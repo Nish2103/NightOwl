@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Order Placed - NIGHTOWL{% endblock %}
+
+{% block content %}
+
+<div class="success-container">
+  <div>
+    <div class="success-icon">🎉</div>
+    <h1 class="success-title">Order Placed!</h1>
+    <p style="color: var(--gray); font-size: 16px; margin-bottom: 10px;">Order #{{ order.id }} confirmed. Thank you for shopping with NIGHTOWL!</p>
+    <p style="color: var(--gray); font-size: 14px; margin-bottom: 40px;">We'll deliver to: <strong style="color: var(--white);">{{ order.full_name }}, {{ order.city }} - {{ order.pincode }}</strong></p>
+
+    <div style="background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 25px; max-width: 400px; margin: 0 auto 40px; text-align: left;">
+      <h3 style="font-family: 'Rajdhani', sans-serif; font-size: 18px; letter-spacing: 1px; margin-bottom: 15px;">Order Details</h3>
+      {% for item in order.items.all %}
+        <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 14px;">
+          <span>{{ item.product.name }} ({{ item.size }}) × {{ item.quantity }}</span>
+          <span style="color: var(--accent);">₹{{ item.get_subtotal }}</span>
+        </div>
+      {% endfor %}
+      <div style="display: flex; justify-content: space-between; margin-top: 15px; font-weight: 700;">
+        <span>Total</span>
+        <span style="color: var(--accent);">₹{{ order.total_price }}</span>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+      <a href="{% url 'my_orders' %}" class="btn btn-outline">View My Orders</a>
+      <a href="{% url 'shop' %}" class="btn btn-primary">Continue Shopping</a>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
